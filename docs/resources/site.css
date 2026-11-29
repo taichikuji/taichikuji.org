@@ -1,18 +1,18 @@
 /* Terminal.css remains pinned upstream; these are the site's own styles. */
 :root {
   color-scheme: light dark;
-  --font-stack: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-stack: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono-font-stack: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
-  --background-color: light-dark(#f7f6f2, #171a19);
-  --font-color: light-dark(#242824, #eef0ea);
-  --invert-font-color: light-dark(#f7f6f2, #171a19);
-  --primary-color: light-dark(#276047, #a5d6a9);
-  --secondary-color: light-dark(#53605a, #b2bdb5);
-  --tertiary-color: light-dark(#646e66, #a7b2aa);
-  --code-bg-color: light-dark(#eaece5, #242b26);
-  --block-background-color: light-dark(#fffefa, #202622);
-  --site-line: light-dark(#d5d9d0, #3c463e);
-  --site-surface: light-dark(#eeefe9, #202622);
+  --background-color: light-dark(#f4f4f3, #1a1b1e);
+  --font-color: light-dark(#35363a, #e4e5e7);
+  --invert-font-color: light-dark(#f4f4f3, #1a1b1e);
+  --primary-color: light-dark(#1d5fe5, #89b4fa);
+  --secondary-color: light-dark(#666970, #a8abb2);
+  --tertiary-color: light-dark(#666970, #a8abb2);
+  --code-bg-color: light-dark(#e9e9e7, #27282c);
+  --block-background-color: light-dark(#ffffff, #27282c);
+  --site-line: light-dark(#c9cbce, #36383d);
+  --site-surface: light-dark(#dddfe1, #27282c);
   --global-font-size: 16px;
   --global-line-height: 1.65;
 }
@@ -38,9 +38,8 @@ body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-col
 .site-header nav a, .footer-links a { font-size: .88rem; color: var(--secondary-color); text-decoration: none; }
 .site-header nav a { padding-block: 5px; }
 .hero { padding-block: clamp(48px, 9vw, 106px) clamp(42px, 7vw, 78px); max-width: 850px; }
-.site-shell .eyebrow { color: var(--secondary-color); font-family: var(--mono-font-stack); font-size: .75rem; font-weight: 500; letter-spacing: .035em; line-height: 1.55; text-transform: uppercase; }
-.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-color); margin-right: 5px; vertical-align: 1px; }
-.hero h1 { margin-top: 20px; font-size: clamp(2.6rem, 8.5vw, 6.2rem); line-height: .99; letter-spacing: -.075em; font-weight: 720; }
+.site-shell .eyebrow { color: var(--secondary-color); font-family: var(--mono-font-stack); font-size: .75rem; font-weight: 500; line-height: 1.55; }
+.hero h1 { margin-top: 16px; font-size: clamp(2.6rem, 8.5vw, 6.2rem); line-height: .99; letter-spacing: -.045em; font-weight: 700; }
 .name-break { display: none; }
 .hero .hero-role { font-size: clamp(1.3rem, 3.5vw, 2rem); letter-spacing: -.045em; font-weight: 550; margin-top: 20px; color: var(--primary-color); }
 .hero .hero-description { max-width: 680px; color: var(--secondary-color); font-size: clamp(1rem, 2vw, 1.2rem); margin-top: 16px; }
@@ -49,14 +48,25 @@ body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-col
 .site-shell .primary-link:hover { background: var(--primary-color); color: var(--invert-font-color); text-decoration: underline; }
 .site-shell .plain-link { font-weight: 600; font-size: .9rem; text-decoration: none; }
 .focus-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding-block: 18px; border-block: 1px solid var(--site-line); }
-.focus-strip p { font-size: .9rem; }
-.focus-strip p span { color: var(--secondary-color); padding-inline: 3px; }
+.tech-list { display: flex; flex-wrap: wrap; gap: 5px 18px; list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.tech-list li { margin: 0; padding: 0; }
+.tech-list li::after, .tech-list li::before { content: none; }
 .site-section { padding-block: clamp(40px, 6vw, 68px); border-bottom: 1px solid var(--site-line); scroll-margin-top: 20px; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 26px; }
-.site-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-top: 7px; }
+.site-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 .site-section h3 { font-size: 1.4rem; }
 .site-section h4 { font-size: 1.05rem; }
-.featured-project, .project-card { border: 1px solid var(--site-line); border-radius: 6px; background: var(--block-background-color); padding: clamp(16px, 3vw, 28px); }
+.featured-project { border: 1px solid var(--site-line); border-radius: 6px; background: var(--block-background-color); padding: clamp(16px, 3vw, 28px); }
+.project-card { padding-block: 18px; border-top: 1px solid var(--site-line); }
+.extension-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 30px; }
+.extension-project { min-width: 0; }
+.extension-project h3 a { color: var(--font-color); text-decoration: none; }
+.extension-project p { margin-block: 10px 14px; color: var(--secondary-color); }
+.extension-preview { display: block; border: 1px solid var(--site-line); border-radius: 6px; overflow: hidden; background: var(--block-background-color); }
+.extension-preview img { width: 100%; height: auto; }
+.project-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: .88rem; font-weight: 600; }
+.hero .location { color: var(--secondary-color); font-size: .9rem; }
+.hero-role a { color: inherit; text-decoration: underline; }
 .project-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
 .project-intro > div { flex: 1 1 430px; }
 .project-intro h3, .project-card h3 { margin-top: 8px; }
@@ -96,7 +106,7 @@ body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-col
 .blog-content table { display: block; overflow-x: auto; max-width: 100%; }
 @media (max-width: 720px) {
   .name-break { display: initial; }
-  .plugin-grid, .project-grid { grid-template-columns: 1fr; }
+  .plugin-grid, .project-grid, .extension-grid { grid-template-columns: 1fr; }
   .plugin-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 14px; align-content: start; }
   .plugin-card .preview { grid-row: span 3; align-self: start; }
   .plugin-card h4, .plugin-card p { margin: 0; }

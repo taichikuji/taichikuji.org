@@ -6,8 +6,8 @@
   <meta name="description" content="Iván Pérez Fernández — Senior Site Reliability Engineer at Nutanix in Barcelona. Kubernetes, cloud infrastructure, automation and open-source projects.">
   <meta name="author" content="Iván Pérez Fernández">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171a19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f4f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1b1e" media="(prefers-color-scheme: dark)">
   <title>Iván Pérez Fernández — Senior Site Reliability Engineer</title>
   <link rel="canonical" href="https://taichikuji.org/">
   <link rel="icon" type="image/png" href="resources/db/logo.png">
@@ -38,6 +38,7 @@
   </script>
   <link rel="stylesheet" href="resources/normalize.css">
   <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.5/dist/terminal.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="resources/site.css">
 </head>
 <body class="terminal portfolio">
@@ -48,81 +49,95 @@
       <nav aria-label="Main navigation">
         <a href="#projects">Projects</a>
         <a href="#job-experience">Experience</a>
-        <a href="blog/">Writing</a>
+        <a href="blog/">Blog</a>
         <a href="/linkedin">Contact</a>
       </nav>
     </header>
     <main id="main">
       <section class="hero" aria-labelledby="name">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Barcelona, Spain · Nutanix</p>
+        <p class="location">Barcelona, Spain</p>
         <h1 id="name">Iván Pérez<br class="name-break"> Fernández<span class="accent">.</span></h1>
-        <p class="hero-role">Senior Site Reliability Engineer</p>
-        <p class="hero-description">I work on cloud-native infrastructure, Kubernetes and Linux, troubleshoot complex systems, and build tools that make everyday engineering a little easier.</p>
+        <p class="hero-role">Senior Site Reliability Engineer at <a href="https://www.nutanix.com/">Nutanix</a></p>
+        <p class="hero-description">I work with Kubernetes, Linux and cloud infrastructure. Outside of work, I build and maintain open-source software as Taichikuji.</p>
         <div class="hero-links">
-          <a class="primary-link" href="/linkedin">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="plain-link" href="/github">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="primary-link" href="/linkedin">Connect on LinkedIn</a>
+          <a class="plain-link" href="/github">GitHub</a>
         </div>
       </section>
       <section class="focus-strip" aria-labelledby="stack">
         <h2 id="stack" class="eyebrow">What I work with</h2>
-        <p>Kubernetes <span>·</span> Linux <span>·</span> Python <span>·</span> Google Cloud <span>·</span> Networking <span>·</span> Automation</p>
+        <ul class="tech-list" aria-label="Core technologies"><li>Kubernetes</li><li>Linux</li><li>Python</li><li>Google Cloud</li><li>Networking</li><li>Automation</li></ul>
       </section>
       <section class="site-section" aria-labelledby="projects">
         <div class="section-heading">
-          <div><p class="eyebrow">01 / Open source</p><h2 id="projects">Things I've built</h2></div>
-          <a class="plain-link" href="/github">All repositories <span aria-hidden="true">↗</span></a>
+          <h2 id="projects">Projects</h2>
+          <a class="plain-link" href="/github">All repositories</a>
+        </div>
+        <div class="extension-grid">
+          <article class="extension-project">
+            <h3><a href="https://github.com/taichikuji/Stasher">Stasher</a></h3>
+            <p>Save tabs and tab groups, close them, and pick up where you left off. Everything stays in local Chrome storage, with support for search, split views and JSON backups.</p>
+            <a class="extension-preview" href="https://github.com/taichikuji/Stasher"><img src="https://raw.githubusercontent.com/taichikuji/Stasher/main/assets/stasher-preview.webp" alt="Stasher manager showing saved tabs and tab groups" width="3248" height="2122" loading="lazy" decoding="async"></a>
+            <div class="project-links"><a href="https://chromewebstore.google.com/detail/stasher/feepkkcjmhhlmbghklpakdijphnlfjok">Chrome Web Store</a><a href="https://github.com/taichikuji/Stasher">Source code</a></div>
+          </article>
+          <article class="extension-project">
+            <h3><a href="https://github.com/taichikuji/Linker">Linker</a></h3>
+            <p>Personal <code>go/</code> shortcuts for the websites you use most. Supports dynamic URLs, a searchable manager and Chrome Sync, without needing a separate account or server.</p>
+            <a class="extension-preview" href="https://github.com/taichikuji/Linker"><img src="https://raw.githubusercontent.com/taichikuji/Linker/main/assets/linker-preview.webp" alt="Linker manager showing saved go shortcuts and their destinations" width="3248" height="2122" loading="lazy" decoding="async"></a>
+            <div class="project-links"><a href="https://chromewebstore.google.com/detail/linker/nacggecaljkbjoghmiidmkpgpkfpmhgm">Chrome Web Store</a><a href="https://github.com/taichikuji/Linker">Source code</a></div>
+          </article>
         </div>
         <article class="featured-project">
           <div class="project-intro">
             <div>
-              <p class="eyebrow">E-ink · Liquid · Node.js</p>
+              <p class="eyebrow">E-ink, Liquid, Node.js</p>
               <h3>TRMNL plugins</h3>
-              <p>A collection of useful and occasionally playful apps for low-power e-ink displays. Built around compact layouts, efficient refreshes and readable information.</p>
+              <p>I build plugins for TRMNL, an e-ink display I use every day. They cover everything from weather and market prices to virtual pets and security advisories.</p>
             </div>
-            <a class="plain-link" href="https://trmnl.com/recipes?user_id=28055">Browse my recipes <span aria-hidden="true">↗</span></a>
+            <a class="plain-link" href="https://trmnl.com/recipes?user_id=28055">Browse my recipes</a>
           </div>
           <div class="plugin-grid">
             <article class="plugin-card">
               <a class="preview" href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-yahoo-finances-plugin/main/TRMNL/media/preview_full.webp" alt="STONKS sample price chart on an e-ink display" width="800" height="480" loading="lazy" decoding="async"></a>
               <h4><a href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin">STONKS</a></h4>
               <p>Market prices and charts for stocks, ETFs and crypto.</p>
-              <a class="small-link" href="https://trmnl.com/recipes/522884">Install <span aria-hidden="true">↗</span></a>
+              <a class="small-link" href="https://trmnl.com/recipes/522884">Install</a>
             </article>
             <article class="plugin-card">
               <a class="preview" href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-xiaomi-weather-plugin/main/TRMNL/media/preview_full.webp" alt="Atmosphere weather dashboard with hourly and daily forecasts" width="800" height="480" loading="lazy" decoding="async"></a>
               <h4><a href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin">Atmosphere</a></h4>
               <p>Current conditions, forecasts and weather alerts.</p>
-              <a class="small-link" href="https://trmnl.com/recipes/495797">Install <span aria-hidden="true">↗</span></a>
+              <a class="small-link" href="https://trmnl.com/recipes/495797">Install</a>
             </article>
             <article class="plugin-card">
               <a class="preview" href="https://github.com/taichikuji/trmnl-nutanix-security-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-nutanix-security-plugin/main/TRMNL/media/preview_full.webp" alt="Nutanix security advisories and vulnerability identifiers on TRMNL" width="800" height="480" loading="lazy" decoding="async"></a>
               <h4><a href="https://github.com/taichikuji/trmnl-nutanix-security-plugin">Nutanix Security</a></h4>
               <p>Public security advisories and released vulnerability fixes.</p>
-              <a class="small-link" href="https://trmnl.com/recipes/nutanix-security-547089">View recipe <span aria-hidden="true">↗</span></a>
+              <a class="small-link" href="https://trmnl.com/recipes/nutanix-security-547089">View recipe</a>
             </article>
           </div>
           <p class="more-projects">Also: <a href="https://github.com/taichikuji/trmnl-tamagotchi-plugin">TRMNLGotchi</a>, <a href="https://github.com/taichikuji/trmnl-arc-raiders-plugin">ARC Raiders</a>, <a href="https://github.com/taichikuji/trmnl-frank-energie-plugin">Frank Energie</a>, <a href="https://github.com/taichikuji/trmnl-http-pets-plugin">HTTP Pets</a>, <a href="https://github.com/taichikuji/trmnl-tmb-plugin">TMB Metro Alerts</a> and <a href="https://github.com/taichikuji/trmnl-laliga-plugin">¿Hay ahora fútbol?</a>.</p>
         </article>
         <div class="project-grid">
           <article class="project-card">
-            <p class="eyebrow">Python · Docker</p>
-            <h3><a href="https://github.com/taichikuji/Sakamoto">Sakamoto <span aria-hidden="true">↗</span></a></h3>
-            <p>A self-hosted, modular Discord bot with music, radio, temporary voice channels and moderation. A long-running project where I focus on reliable playback, resource efficiency and maintainability.</p>
-            <a class="small-link" href="https://github.com/taichikuji/Sakamoto/wiki">Documentation <span aria-hidden="true">↗</span></a>
+            <p class="eyebrow">Python, Docker</p>
+            <h3><a href="https://github.com/taichikuji/Sakamoto">Sakamoto</a></h3>
+            <p>A self-hosted Python Discord bot with music, radio, temporary voice channels and moderation. I run it in Docker and work on keeping playback reliable without wasting memory or CPU.</p>
+            <a class="small-link" href="https://github.com/taichikuji/Sakamoto/wiki">Documentation</a>
           </article>
           <article class="project-card">
-            <p class="eyebrow">JavaScript · Serverless</p>
-            <h3><a href="https://github.com/taichikuji/discordid">DiscordID <span aria-hidden="true">↗</span></a></h3>
-            <p>A lightweight, serverless website for sharing a dynamic Discord profile. Started as a way to explore Netlify Functions and build something people could use.</p>
-            <a class="small-link" href="https://github.com/taichikuji/discordid/wiki">Documentation <span aria-hidden="true">↗</span></a>
+            <p class="eyebrow">JavaScript, serverless</p>
+            <h3><a href="https://github.com/taichikuji/discordid">DiscordID</a></h3>
+            <p>A website for sharing your Discord profile. I started it to learn how Netlify Functions work and ended up with a serverless profile-sharing tool.</p>
+            <a class="small-link" href="https://github.com/taichikuji/discordid/wiki">Documentation</a>
           </article>
         </div>
-        <p id="other-projects" class="more-projects">Other work: <a href="https://github.com/taichikuji/Stasher">Stasher</a>, <a href="https://github.com/taichikuji/Linker">Linker</a>, <a href="https://github.com/taichikuji/simplemenu">SimpleMenu</a>, <a href="https://github.com/taichikuji/CBZ-manager">CBZ Manager</a>, <a href="https://github.com/taichikuji/streamcap">Streamcap</a> and <a href="https://github.com/taichikuji/youtube-ads-4-adaway">YouTube Ads 4 AdAway</a>.</p>
+        <p id="other-projects" class="more-projects">Other work: <a href="https://github.com/taichikuji/simplemenu">SimpleMenu</a>, <a href="https://github.com/taichikuji/CBZ-manager">CBZ Manager</a>, <a href="https://github.com/taichikuji/streamcap">Streamcap</a> and <a href="https://github.com/taichikuji/youtube-ads-4-adaway">YouTube Ads 4 AdAway</a>.</p>
       </section>
       <section class="site-section" aria-labelledby="job-experience">
         <div class="section-heading">
-          <div><p class="eyebrow">02 / Career</p><h2 id="job-experience">Experience</h2></div>
-          <a class="plain-link" href="/linkedin">LinkedIn profile <span aria-hidden="true">↗</span></a>
+          <h2 id="job-experience">Experience</h2>
+          <a class="plain-link" href="/linkedin">LinkedIn profile</a>
         </div>
         <div class="experience-list">
           <article class="experience">
@@ -152,8 +167,8 @@
         </div>
       </section>
       <section class="site-section writing-section" aria-labelledby="blog">
-        <div><p class="eyebrow">03 / Notes</p><h2 id="blog">Technical writing</h2><p>Practical notes on infrastructure, Git, Linux and the occasional hardware experiment. Written to document things I've learned along the way.</p></div>
-        <a class="primary-link" href="blog/">Read the blog <span aria-hidden="true">→</span></a>
+        <div><h2 id="blog">Blog</h2><p>Guides and notes on Git, Linux, networking and the devices I tinker with.</p></div>
+        <a class="primary-link" href="blog/">Read the blog</a>
       </section>
     </main>
     <footer class="site-footer">
