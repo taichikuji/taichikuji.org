@@ -63,12 +63,11 @@ body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-col
 .project-preview { display: block; border: 1px solid var(--site-line); border-radius: 6px; overflow: hidden; background: var(--block-background-color); }
 .project-preview img { width: 100%; height: auto; aspect-ratio: 3248/2122; object-fit: contain; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: .88rem; font-weight: 600; }
-.plugin-projects { margin-block: 32px 24px; padding-top: 24px; border-top: 1px solid var(--site-line); }
+.plugin-projects { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--site-line); }
 .plugin-projects > p:first-of-type { margin-top: 10px; color: var(--secondary-color); }
 .plugin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 20px; }
 .plugin-grid .project-preview img { aspect-ratio: 5/3; background: #fff; }
 .plugin-grid .project-item p { font-size: .88rem; }
-.site-shell .more-projects { font-size: .85rem; color: var(--secondary-color); line-height: 1.8; }
 .hero .location { color: var(--secondary-color); font-size: .9rem; }
 .hero-role a { color: inherit; text-decoration: underline; }
 .experience { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2.35fr); gap: 12px 30px; border-top: 1px solid var(--site-line); padding-block: 22px; }
