@@ -1,200 +1,171 @@
 <!DOCTYPE html>
 <html lang="en-US">
-
 <head>
-  <meta name="viewport" content="width=device-width, height=device-height, user-scalable=no">
   <meta charset="UTF-8">
-  <meta name="description" content="Iván (Taichums), an SRE II based in Barcelona, Spain, working with infrastructure, automation, cloud systems, and Linux.">
-  <meta name="author" content="Iván Pérez">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Iván Pérez Fernández — Senior Site Reliability Engineer at Nutanix in Barcelona. Kubernetes, cloud infrastructure, automation and open-source projects.">
+  <meta name="author" content="Iván Pérez Fernández">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f4f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1b1e" media="(prefers-color-scheme: dark)">
-  <title>Taichi's site!</title>
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171a19" media="(prefers-color-scheme: dark)">
+  <title>Iván Pérez Fernández — Senior Site Reliability Engineer</title>
   <link rel="canonical" href="https://taichikuji.org/">
   <link rel="icon" type="image/png" href="resources/db/logo.png">
   <link rel="apple-touch-icon" href="resources/db/logo.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@taichikuji">
-  <meta name="twitter:title" content="Taichi's site!">
-  <meta name="twitter:description" content="Iván (Taichums), an SRE II based in Barcelona, Spain, working with infrastructure, automation, cloud systems, and Linux.">
-  <meta name="twitter:creator" content="@taichikuji">
-  <meta name="twitter:image" content="https://taichikuji.org/resources/db/logo.png">
-  <meta name="twitter:image:alt" content="Taichikuji logo">
   <meta property="og:site_name" content="Taichikuji">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Taichi's site!">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Iván Pérez Fernández — Senior Site Reliability Engineer">
+  <meta property="og:description" content="Cloud-native infrastructure, Kubernetes, automation and open-source software.">
   <meta property="og:url" content="https://taichikuji.org/">
   <meta property="og:image" content="https://taichikuji.org/resources/db/logo.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
   <meta property="og:image:alt" content="Taichikuji logo">
-  <meta property="og:description" content="Iván (Taichums), an SRE II based in Barcelona, Spain, working with infrastructure, automation, cloud systems, and Linux.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Iván Pérez Fernández — Senior Site Reliability Engineer">
+  <meta name="twitter:description" content="Cloud-native infrastructure, Kubernetes, automation and open-source software.">
+  <meta name="twitter:image" content="https://taichikuji.org/resources/db/logo.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Iván Pérez Fernández",
+      "alternateName": "Taichikuji",
+      "url": "https://taichikuji.org/",
+      "jobTitle": "Senior Site Reliability Engineer",
+      "worksFor": {"@type": "Organization", "name": "Nutanix", "url": "https://www.nutanix.com/"},
+      "sameAs": ["https://github.com/taichikuji", "https://www.linkedin.com/in/iperezfernandez/"]
+    }
+  </script>
   <link rel="stylesheet" href="resources/normalize.css">
   <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.5/dist/terminal.min.css">
   <link rel="stylesheet" href="resources/site.css">
 </head>
-
-<body class="terminal">
-  <div class="container">
-    <nav id="nav" class="terminal-nav">
-      <header class="terminal-logo">
-        <div class="logo terminal-prompt"><a href="/taichikuji" target="_blank" rel="noopener noreferrer" class="no-style">Taichikuji</a></div>
-      </header>
-      <div class="terminal-menu">
-        <ul vocab="https://schema.org/" typeof="BreadcrumbList">
-          <li property="itemListElement" typeof="ListItem"><a href="/discord" target="_blank" rel="noopener noreferrer"
-              property="item" typeof="WebPage" class="menu-item"><span property="name">Discord</span></a>
-            <meta property="position" content="1">
-          </li>
-          <li property="itemListElement" typeof="ListItem"><a href="/github" target="_blank" rel="noopener noreferrer" property="item"
-              typeof="WebPage" class="menu-item"><span property="name">GitHub</span></a>
-            <meta property="position" content="2">
-          </li>
-          <li property="itemListElement" typeof="ListItem"><a href="/linkedin" target="_blank" rel="noopener noreferrer"
-              property="item" typeof="WebPage" class="menu-item"><span property="name">LinkedIn</span></a>
-            <meta property="position" content="3">
-          </li>
-          <li property="itemListElement" typeof="ListItem"><a href="blog/index.html" property="item" typeof="WebPage" class="menu-item"><span property="name">Blog</span></a>
-            <meta property="position" content="4">
-          </li>
-        </ul>
+<body class="terminal portfolio">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container site-shell">
+    <header class="site-header" id="nav">
+      <a class="wordmark" href="/">taichikuji<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#job-experience">Experience</a>
+        <a href="blog/">Writing</a>
+        <a href="/linkedin">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Barcelona, Spain · Nutanix</p>
+        <h1 id="name">Iván Pérez<br class="name-break"> Fernández<span class="accent">.</span></h1>
+        <p class="hero-role">Senior Site Reliability Engineer</p>
+        <p class="hero-description">I work on cloud-native infrastructure, Kubernetes and Linux, troubleshoot complex systems, and build tools that make everyday engineering a little easier.</p>
+        <div class="hero-links">
+          <a class="primary-link" href="/linkedin">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="plain-link" href="/github">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section class="focus-strip" aria-labelledby="stack">
+        <h2 id="stack" class="eyebrow">What I work with</h2>
+        <p>Kubernetes <span>·</span> Linux <span>·</span> Python <span>·</span> Google Cloud <span>·</span> Networking <span>·</span> Automation</p>
+      </section>
+      <section class="site-section" aria-labelledby="projects">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / Open source</p><h2 id="projects">Things I've built</h2></div>
+          <a class="plain-link" href="/github">All repositories <span aria-hidden="true">↗</span></a>
+        </div>
+        <article class="featured-project">
+          <div class="project-intro">
+            <div>
+              <p class="eyebrow">E-ink · Liquid · Node.js</p>
+              <h3>TRMNL plugins</h3>
+              <p>A collection of useful and occasionally playful apps for low-power e-ink displays. Built around compact layouts, efficient refreshes and readable information.</p>
+            </div>
+            <a class="plain-link" href="https://trmnl.com/recipes?user_id=28055">Browse my recipes <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="plugin-grid">
+            <article class="plugin-card">
+              <a class="preview" href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-yahoo-finances-plugin/main/TRMNL/media/preview_full.webp" alt="STONKS sample price chart on an e-ink display" width="800" height="480" loading="lazy" decoding="async"></a>
+              <h4><a href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin">STONKS</a></h4>
+              <p>Market prices and charts for stocks, ETFs and crypto.</p>
+              <a class="small-link" href="https://trmnl.com/recipes/522884">Install <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="plugin-card">
+              <a class="preview" href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-xiaomi-weather-plugin/main/TRMNL/media/preview_full.webp" alt="Atmosphere weather dashboard with hourly and daily forecasts" width="800" height="480" loading="lazy" decoding="async"></a>
+              <h4><a href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin">Atmosphere</a></h4>
+              <p>Current conditions, forecasts and weather alerts.</p>
+              <a class="small-link" href="https://trmnl.com/recipes/495797">Install <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="plugin-card">
+              <a class="preview" href="https://github.com/taichikuji/trmnl-nutanix-security-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-nutanix-security-plugin/main/TRMNL/media/preview_full.webp" alt="Nutanix security advisories and vulnerability identifiers on TRMNL" width="800" height="480" loading="lazy" decoding="async"></a>
+              <h4><a href="https://github.com/taichikuji/trmnl-nutanix-security-plugin">Nutanix Security</a></h4>
+              <p>Public security advisories and released vulnerability fixes.</p>
+              <a class="small-link" href="https://trmnl.com/recipes/nutanix-security-547089">View recipe <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <p class="more-projects">Also: <a href="https://github.com/taichikuji/trmnl-tamagotchi-plugin">TRMNLGotchi</a>, <a href="https://github.com/taichikuji/trmnl-arc-raiders-plugin">ARC Raiders</a>, <a href="https://github.com/taichikuji/trmnl-frank-energie-plugin">Frank Energie</a>, <a href="https://github.com/taichikuji/trmnl-http-pets-plugin">HTTP Pets</a>, <a href="https://github.com/taichikuji/trmnl-tmb-plugin">TMB Metro Alerts</a> and <a href="https://github.com/taichikuji/trmnl-laliga-plugin">¿Hay ahora fútbol?</a>.</p>
+        </article>
+        <div class="project-grid">
+          <article class="project-card">
+            <p class="eyebrow">Python · Docker</p>
+            <h3><a href="https://github.com/taichikuji/Sakamoto">Sakamoto <span aria-hidden="true">↗</span></a></h3>
+            <p>A self-hosted, modular Discord bot with music, radio, temporary voice channels and moderation. A long-running project where I focus on reliable playback, resource efficiency and maintainability.</p>
+            <a class="small-link" href="https://github.com/taichikuji/Sakamoto/wiki">Documentation <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card">
+            <p class="eyebrow">JavaScript · Serverless</p>
+            <h3><a href="https://github.com/taichikuji/discordid">DiscordID <span aria-hidden="true">↗</span></a></h3>
+            <p>A lightweight, serverless website for sharing a dynamic Discord profile. Started as a way to explore Netlify Functions and build something people could use.</p>
+            <a class="small-link" href="https://github.com/taichikuji/discordid/wiki">Documentation <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <p id="other-projects" class="more-projects">Other work: <a href="https://github.com/taichikuji/Stasher">Stasher</a>, <a href="https://github.com/taichikuji/Linker">Linker</a>, <a href="https://github.com/taichikuji/simplemenu">SimpleMenu</a>, <a href="https://github.com/taichikuji/CBZ-manager">CBZ Manager</a>, <a href="https://github.com/taichikuji/streamcap">Streamcap</a> and <a href="https://github.com/taichikuji/youtube-ads-4-adaway">YouTube Ads 4 AdAway</a>.</p>
+      </section>
+      <section class="site-section" aria-labelledby="job-experience">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / Career</p><h2 id="job-experience">Experience</h2></div>
+          <a class="plain-link" href="/linkedin">LinkedIn profile <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="experience-list">
+          <article class="experience">
+            <div class="experience-company"><h3><a href="https://www.nutanix.com/">Nutanix</a></h3><p class="eyebrow">May 2024 — Present</p></div>
+            <div class="experience-details">
+              <h4>Senior Site Reliability Engineer</h4>
+              <p class="role-context">Cloud-native infrastructure</p>
+              <p>Troubleshoot complex issues across Nutanix Kubernetes Platform (NKP), Kubernetes, etcd and Linux. Build AI-assisted knowledge and automation workflows to improve technical support.</p>
+              <p>Previously supported HCI, AHV, AOS, Prism, Move, Flow, NC2 and third-party virtualization and backup ecosystems.</p>
+            </div>
+          </article>
+          <article class="experience">
+            <div class="experience-company"><h3><a href="https://www.concentrix.com/">Concentrix</a></h3><p class="eyebrow">Jul 2022 — May 2024</p></div>
+            <div class="experience-details">
+              <h4>Google Cloud Networking Engineer / SME</h4>
+              <p class="role-context">Sellbytel / Webhelp / Concentrix, on behalf of Google</p>
+              <p>Promoted to Subject Matter Expert for Google Cloud networking. Supported GKE, Istio, VPC, VPN, Interconnect, DNS, load balancing, Cloud Armor and Cloud NAT; helped improve internal support processes.</p>
+            </div>
+          </article>
+          <article class="experience">
+            <div class="experience-company"><h3><a href="https://www.icot.es/">ICOT</a></h3><p class="eyebrow">Jul 2020 — Jun 2022</p></div>
+            <div class="experience-details">
+              <h4>Systems and Network Administrator</h4>
+              <p>Managed Linux and Windows systems, networks, IP phones and endpoints across municipal projects. Used scripting to simplify deployments, troubleshooting and routine operations.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="site-section writing-section" aria-labelledby="blog">
+        <div><p class="eyebrow">03 / Notes</p><h2 id="blog">Technical writing</h2><p>Practical notes on infrastructure, Git, Linux and the occasional hardware experiment. Written to document things I've learned along the way.</p></div>
+        <a class="primary-link" href="blog/">Read the blog <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div><a class="wordmark" href="/">taichikuji<span>.</span></a><p>Built with HTML, CSS and a little Bun.</p></div>
+      <div class="footer-links">
+        <a href="/github">GitHub</a>
+        <a href="/linkedin">LinkedIn</a>
+        <a href="/discord">Discord</a>
+        <button class="sound-toggle" type="button" aria-pressed="false" hidden>Sound: off</button>
       </div>
-    </nav>
-    </div>
-  <div class="container">
-    <section class="terminal-intro">
-      <p>Hi! I'm Iván, also known as Taichums.</p>
-      <p>I'm a Hybrid Cloud Site Reliability Engineer at Nutanix, based in Barcelona, Spain. I work across cloud-native infrastructure, Kubernetes, Linux, and automation, and I build open-source projects in my spare time.</p>
-      <h2 id="stack">Core technologies</h2>
-      <p>Python / PowerShell / Kubernetes / Google Cloud / Linux</p>
-      <p>More about my work and projects below. <a href="#job-experience">↓</a></p>
-    </section>
-    <hr />
-    <div class="components components-grid">
-      <aside id="menu" aria-label="Projects and writing">
-        <section class="terminal-card">
-          <header>Projects</header>
-          <div>
-            <h2 id="projects">Featured and maintained projects</h2>
-            <nav>
-              <ul>
-                <li><a href="https://github.com/taichikuji/discordid" target="_blank" rel="noopener noreferrer">DiscordID</a> - An easy way to share your Discord profile!</li>
-                <li><a href="https://github.com/taichikuji/Sakamoto/" target="_blank" rel="noopener noreferrer">Sakamoto</a> - A Discord bot with Music, Anime, and Admin modules</li>
-                <li><a href="https://github.com/taichikuji/Stasher" target="_blank" rel="noopener noreferrer">Stasher</a> - Tab Manager extension. Combines well with Linker~</li>
-                <li><a href="https://github.com/taichikuji/Linker" target="_blank" rel="noopener noreferrer">Linker</a> - Go/Link Manager extension. Use it, and love it!</li>
-              </ul>
-            </nav>
-            <h2 id="other-projects">Other projects</h2>
-            <nav>
-              <ul>
-                <li><a href="https://github.com/taichikuji/youtube-ads-4-adaway" target="_blank" rel="noopener noreferrer">Youtube-ads-4-adaway</a> - Automatic Adblocker list for Adaway</li>
-                <li><a href="https://github.com/taichikuji/simplemenu" target="_blank" rel="noopener noreferrer">Simplemenu</a> - Alternative app launcher for SBC devices</li>
-                <li><a href="https://github.com/taichikuji/CBZ-manager" target="_blank" rel="noopener noreferrer">CBZ-manager</a> - A Python based utility for CBZ files</li>
-                <li><a href="https://github.com/taichikuji/streamcap" target="_blank" rel="noopener noreferrer">Streamcap</a> - Web-based tool for streaming with little latency</li>
-              </ul>
-            </nav>
-          </div>
-        </section>
-        <section class="terminal-card">
-          <header>Writing and documentation</header>
-          <div>
-            <h2 id="blog">Blog posts</h2>
-            <nav>
-              <ul>
-                <li><a href="blog/get-a-ddns-up-and-running-with-duckdns.html">DuckDNS DDNS guide</a></li>
-                <li><a href="blog/squash-commits-after-push.html">Squashing Git commits</a></li>
-                <li><a href="blog/rabbit-r1-rollback-to-stock-os.html">Rabbit R1 rollback</a></li>
-                <li><a href="blog/setting-up-simplemenu-on-powkiddy-v90.html">SimpleMenu on V90</a></li>
-                <li><a href="blog/steamcommunity-output-files-2020-outage.html">Steamcommunity outage files</a></li>
-              </ul>
-            </nav>
-            <h2 id="documentation">Documentation</h2>
-            <nav>
-              <ul>
-                <li><a href="https://github.com/taichikuji/Sakamoto/wiki" target="_blank" rel="noopener noreferrer">Sakamoto wiki</a></li>
-                <li><a href="https://github.com/taichikuji/BRWP#how-do-i-make-it-work" target="_blank" rel="noopener noreferrer">BRWP setup</a></li>
-                <li><a href="https://github.com/taichikuji/youtube-ads-4-adaway#how-the-script-works" target="_blank" rel="noopener noreferrer">Youtube-ads-4-adaway guide</a></li>
-                <li><a href="https://github.com/taichikuji/discordid/wiki" target="_blank" rel="noopener noreferrer">DiscordID wiki</a></li>
-                <li><a href="https://github.com/taichikuji/CBZ-manager#-usage" target="_blank" rel="noopener noreferrer">CBZ-manager usage</a></li>
-              </ul>
-            </nav>
-          </div>
-        </section>
-      </aside>
-      <main>
-        <section>
-          <header>
-            <h2 id="job-experience">Work experience</h2>
-            <p>A brief history of the systems and teams I've worked with.</p>
-          </header>
-          <div class="terminal-timeline">
-            <article class="terminal-card">
-              <header>April 2026 - Present</header>
-              <div>
-                <h3>Site Reliability Engineer - Cloud Native Specialist</h3>
-                <p><a href="https://www.nutanix.com" target="_blank" rel="noopener noreferrer">Nutanix</a></p>
-              <ul>
-                <li>Resolve complex cases across <strong>NKP, Kubernetes, etcd, Linux</strong>, and cloud-native infrastructure.</li>
-                <li>Build AI-assisted knowledge and automation workflows with <strong>Nutanix AI</strong> and custom <strong>Glean agents</strong> to improve support quality and speed.</li>
-              </ul>
-              </div>
-            </article>
-            <article class="terminal-card">
-              <header>May 2024 - April 2026</header>
-              <div>
-                <h3>Site Reliability Engineer</h3>
-                <p><a href="https://www.nutanix.com" target="_blank" rel="noopener noreferrer">Nutanix</a></p>
-              <ul>
-                <li>Provided deep technical troubleshooting and integration guidance across <strong>HCI / AHV, AOS, Prism, Move, Calm, Flow, NC2</strong>, and <strong>Data Lens</strong>.</li>
-                <li>Worked across <strong>AHV, Hyper-V, and ESXi</strong>, alongside third-party ecosystems including <strong>Veeam, Rubrik, Fortinet</strong>, and <strong>HYCU</strong>.</li>
-              </ul>
-              </div>
-            </article>
-            <article class="terminal-card">
-              <header>January 2023 - May 2024</header>
-              <div>
-                <h3>Google Cloud Networking Engineer - SME</h3>
-                <p>Sellbytel / Webhelp / <a href="https://www.concentrix.com" target="_blank" rel="noopener noreferrer">Concentrix</a> on behalf of <a href="https://cloud.google.com" target="_blank" rel="noopener noreferrer">Google</a></p>
-              <ul>
-                <li>Promoted to Subject Matter Expert for <strong>Google Cloud networking</strong>, helping evaluate and improve internal support processes.</li>
-                <li>Supported <strong>GKE, Anthos Service Mesh, Istio, VPC, VPN, Interconnect, DNS, Private Service Connect, Load Balancing, Cloud Armor</strong>, and <strong>Cloud NAT</strong>.</li>
-              </ul>
-              </div>
-            </article>
-            <article class="terminal-card">
-              <header>July 2022 - December 2022</header>
-              <div>
-                <h3>Google Cloud Networking Engineer - TSR</h3>
-                <p>Sellbytel / Webhelp / <a href="https://www.concentrix.com" target="_blank" rel="noopener noreferrer">Concentrix</a> on behalf of <a href="https://cloud.google.com" target="_blank" rel="noopener noreferrer">Google</a></p>
-                <ul>
-                  <li>Provided customer-facing technical support across <strong>GKE, GCE, DNS, VPN</strong>, and Google Cloud networking.</li>
-                  <li>Managed cases and customer calls while working with engineering to improve tools and service.</li>
-                </ul>
-              </div>
-            </article>
-            <article class="terminal-card">
-              <header>July 2020 - June 2022</header>
-              <div>
-                <h3>Systems and Network Administrator</h3>
-                <p><a href="https://www.icot.es" target="_blank" rel="noopener noreferrer">ICOT</a></p>
-              <ul>
-                <li>Administered <strong>Linux, Windows, network infrastructure, IP phones</strong>, and endpoints across municipal projects.</li>
-                <li>Used scripting and automation to improve deployments, support, troubleshooting, and day-to-day operations.</li>
-              </ul>
-              </div>
-            </article>
-          </div>
-        </section>
-        <hr />
-        <section>
-          <footer>The site uses <a href="https://terminalcss.xyz" target="_blank" rel="noopener noreferrer">terminal.css</a> with local additions. <a href="#nav">↑</a></footer>
-        </section>
-      </main>
-    </div>
+    </footer>
   </div>
   <script src="resources/sounds.js" defer></script>
 </body>
-
 </html>

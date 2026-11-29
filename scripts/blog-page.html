@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{description}}">
-  <meta name="author" content="Iván Pérez">
+  <meta name="author" content="Iván Pérez Fernández">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f4f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1b1e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171a19" media="(prefers-color-scheme: dark)">
   <title>{{title}} | Taichikuji</title>
   <link rel="canonical" href="{{url}}">
   <link rel="icon" type="image/png" href="../resources/db/logo.png">
@@ -40,15 +40,28 @@
   <link rel="stylesheet" href="../resources/site.css">
 </head>
 <body class="terminal">
-  <div class="container">
-    <nav class="terminal-nav">
-      <header class="terminal-logo">
-        <div class="logo terminal-prompt"><a href="../index.html" class="no-style">Taichikuji</a></div>
-      </header>
-      <div class="terminal-menu"><ul>{{menu}}</ul></div>
-    </nav>
-    <main>{{content}}</main>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="/">taichikuji<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/#projects">Projects</a>
+        <a href="/#job-experience">Experience</a>
+        <a href="/blog/">Writing</a>
+        <a href="/linkedin">Contact</a>
+      </nav>
+    </header>
+    <main id="main" class="blog-content">{{content}}</main>
     {{footer}}
+    <footer class="site-footer">
+      <div><a class="wordmark" href="/">taichikuji<span>.</span></a><p>Built with HTML, CSS and a little Bun.</p></div>
+      <div class="footer-links">
+        <a href="/github">GitHub</a>
+        <a href="/linkedin">LinkedIn</a>
+        <a href="/discord">Discord</a>
+        <button class="sound-toggle" type="button" aria-pressed="false" hidden>Sound: off</button>
+      </div>
+    </footer>
   </div>
   <script src="../resources/sounds.js" defer></script>
 </body>
