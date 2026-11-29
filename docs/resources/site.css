@@ -1,38 +1,110 @@
-/* Local additions to Terminal.css. Keep the upstream stylesheet untouched. */
-
+/* Terminal.css remains pinned upstream; these are the site's own styles. */
 :root {
   color-scheme: light dark;
-  --font-stack: 'Consolas', 'Monaco', 'Lucida Console', 'Courier New', monospace;
-  --mono-font-stack: 'Consolas', 'Monaco', 'Lucida Console', 'Courier New', monospace;
-  --background-color: light-dark(#f4f4f3, #1a1b1e);
-  --font-color: light-dark(#35363a, #e4e5e7);
-  --invert-font-color: light-dark(#f4f4f3, #1a1b1e);
-  --primary-color: light-dark(#1e66f5, #89b4fa);
-  --secondary-color: light-dark(#209fb5, #74c7ec);
-  --tertiary-color: light-dark(#898c91, #747881);
-  --error-color: light-dark(#d20f39, #f38ba8);
-  --progress-bar-background: light-dark(#c9cbce, #36383d);
-  --progress-bar-fill: light-dark(#1e66f5, #89b4fa);
-  --code-bg-color: light-dark(#e9e9e7, #27282c);
-  --block-background-color: light-dark(#ffffff, #27282c);
+  --font-stack: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font-stack: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --background-color: light-dark(#f7f6f2, #171a19);
+  --font-color: light-dark(#242824, #eef0ea);
+  --invert-font-color: light-dark(#f7f6f2, #171a19);
+  --primary-color: light-dark(#276047, #a5d6a9);
+  --secondary-color: light-dark(#53605a, #b2bdb5);
+  --tertiary-color: light-dark(#646e66, #a7b2aa);
+  --code-bg-color: light-dark(#eaece5, #242b26);
+  --block-background-color: light-dark(#fffefa, #202622);
+  --site-line: light-dark(#d5d9d0, #3c463e);
+  --site-surface: light-dark(#eeefe9, #202622);
+  --global-font-size: 16px;
+  --global-line-height: 1.65;
 }
 
-.components-grid {
-  display: grid;
-  gap: calc(var(--global-space) * 2);
-  grid-template-columns: auto;
+* { box-sizing: border-box; }
+html { background: var(--background-color); }
+body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-color); background: var(--background-color); line-height: 1.65; }
+.site-shell.container { max-width: 1080px; width: 100%; margin-inline: auto; padding-inline: clamp(20px, 5vw, 64px); }
+.site-shell a { color: var(--primary-color); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.site-shell a:hover { text-decoration: underline; background: transparent; color: var(--primary-color); }
+.site-shell :focus-visible { outline: 2px solid var(--primary-color); outline-offset: 4px; }
+.site-shell h1, .site-shell h2, .site-shell h3, .site-shell h4 { font-family: var(--font-stack); font-weight: 650; color: var(--font-color); line-height: 1.2; margin: 0; letter-spacing: -.035em; text-transform: none; }
+.site-shell h1::after, .site-shell h2::after, .site-shell h3::after, .site-shell h4::after { content: none; }
+.site-shell p { margin: 0; }
+.site-shell img { display: block; max-width: 100%; }
+.site-shell [hidden] { display: none !important; }
+.skip-link { position: absolute; top: -100px; left: 16px; z-index: 3; padding: 8px 12px; background: var(--background-color); color: var(--primary-color); }
+.skip-link:focus { top: 8px; }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 25px; border-bottom: 1px solid var(--site-line); }
+.site-shell .wordmark { font: 700 1.05rem var(--mono-font-stack); letter-spacing: -.06em; text-decoration: none; color: var(--font-color); }
+.wordmark span, .accent { color: var(--primary-color); }
+.site-header nav, .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.site-header nav a, .footer-links a { font-size: .88rem; color: var(--secondary-color); text-decoration: none; }
+.site-header nav a { padding-block: 5px; }
+.hero { padding-block: clamp(48px, 9vw, 106px) clamp(42px, 7vw, 78px); max-width: 850px; }
+.site-shell .eyebrow { color: var(--secondary-color); font-family: var(--mono-font-stack); font-size: .75rem; font-weight: 500; letter-spacing: .035em; line-height: 1.55; text-transform: uppercase; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-color); margin-right: 5px; vertical-align: 1px; }
+.hero h1 { margin-top: 20px; font-size: clamp(2.6rem, 8.5vw, 6.2rem); line-height: .99; letter-spacing: -.075em; font-weight: 720; }
+.name-break { display: none; }
+.hero .hero-role { font-size: clamp(1.3rem, 3.5vw, 2rem); letter-spacing: -.045em; font-weight: 550; margin-top: 20px; color: var(--primary-color); }
+.hero .hero-description { max-width: 680px; color: var(--secondary-color); font-size: clamp(1rem, 2vw, 1.2rem); margin-top: 16px; }
+.hero-links { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-top: 28px; }
+.site-shell .primary-link { display: inline-flex; align-items: center; gap: 12px; padding: 11px 16px; border-radius: 4px; background: var(--primary-color); color: var(--invert-font-color); text-decoration: none; font-weight: 650; font-size: .9rem; }
+.site-shell .primary-link:hover { background: var(--primary-color); color: var(--invert-font-color); text-decoration: underline; }
+.site-shell .plain-link { font-weight: 600; font-size: .9rem; text-decoration: none; }
+.focus-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding-block: 18px; border-block: 1px solid var(--site-line); }
+.focus-strip p { font-size: .9rem; }
+.focus-strip p span { color: var(--secondary-color); padding-inline: 3px; }
+.site-section { padding-block: clamp(40px, 6vw, 68px); border-bottom: 1px solid var(--site-line); scroll-margin-top: 20px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 26px; }
+.site-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-top: 7px; }
+.site-section h3 { font-size: 1.4rem; }
+.site-section h4 { font-size: 1.05rem; }
+.featured-project, .project-card { border: 1px solid var(--site-line); border-radius: 6px; background: var(--block-background-color); padding: clamp(16px, 3vw, 28px); }
+.project-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.project-intro > div { flex: 1 1 430px; }
+.project-intro h3, .project-card h3 { margin-top: 8px; }
+.project-intro p:not(.eyebrow), .project-card p:not(.eyebrow) { margin-top: 8px; color: var(--secondary-color); }
+.plugin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-block: 24px; }
+.plugin-card { min-width: 0; }
+.plugin-card .preview { display: block; border: 1px solid var(--site-line); border-radius: 4px; overflow: hidden; background: #fff; }
+.plugin-card img { width: 100%; height: auto; aspect-ratio: 5/3; object-fit: contain; }
+.plugin-card h4 { margin-top: 12px; }
+.plugin-card h4 a, .project-card h3 a, .experience-company h3 a { color: var(--font-color); text-decoration: none; }
+.plugin-card p { margin-block: 5px 8px; font-size: .88rem; color: var(--secondary-color); }
+.site-shell .small-link { font-size: .84rem; font-weight: 600; }
+.site-shell .more-projects { font-size: .85rem; color: var(--secondary-color); line-height: 1.8; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
+.project-card .small-link { display: inline-block; margin-top: 12px; }
+.experience { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2.35fr); gap: 12px 30px; border-top: 1px solid var(--site-line); padding-block: 22px; }
+.experience-company .eyebrow { margin-top: 7px; }
+.experience-details h4 { font-size: 1.12rem; }
+.experience-details .role-context { margin-top: 4px; font-size: .83rem; color: var(--primary-color); }
+.experience-details p:not(.role-context) { margin-top: 9px; color: var(--secondary-color); }
+.writing-section { display: flex; align-items: end; justify-content: space-between; gap: 18px 30px; flex-wrap: wrap; }
+.writing-section > div { max-width: 670px; }
+.writing-section p:not(.eyebrow) { color: var(--secondary-color); margin-top: 10px; }
+.site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px 24px; padding-block: 28px 40px; }
+.site-footer p { color: var(--secondary-color); font-size: .8rem; margin-top: 4px; }
+.sound-toggle { font: inherit; font-size: .8rem; color: var(--secondary-color); background: transparent; border: 1px solid var(--site-line); border-radius: 4px; padding: 5px 9px; cursor: pointer; }
+.sound-toggle[aria-pressed="true"] { color: var(--primary-color); border-color: var(--primary-color); }
+.blog-content { max-width: 750px; margin-inline: auto; padding-block: 44px 60px; overflow-wrap: anywhere; }
+.blog-content h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 20px; }
+.blog-content h2 { font-size: 1.6rem; margin-block: 32px 12px; }
+.blog-content h3 { font-size: 1.25rem; margin-block: 24px 10px; }
+.blog-content p, .blog-content ul, .blog-content ol { margin-block: 0 16px; }
+.blog-content pre { overflow-x: auto; max-width: 100%; }
+.blog-content article > header { margin-bottom: 30px; border-bottom: 1px solid var(--site-line); }
+.blog-content article > header p { color: var(--secondary-color); }
+.blog-content li { margin-bottom: 8px; }
+.blog-content table { display: block; overflow-x: auto; max-width: 100%; }
+@media (max-width: 720px) {
+  .name-break { display: initial; }
+  .plugin-grid, .project-grid { grid-template-columns: 1fr; }
+  .plugin-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 14px; align-content: start; }
+  .plugin-card .preview { grid-row: span 3; align-self: start; }
+  .plugin-card h4, .plugin-card p { margin: 0; }
+  .experience { grid-template-columns: 1fr; }
 }
-
-@media only screen and (min-width: 70em) {
-  .components-grid {
-    grid-template-columns: 3fr 5fr;
-  }
-}
-
-aside .terminal-card {
-  margin-bottom: calc(var(--global-space) * 2);
-}
-
-footer {
-  margin-top: calc(var(--global-space) * 2);
+@media (max-width: 380px) {
+  .plugin-card { display: block; }
+  .plugin-card h4 { margin-top: 10px; }
+  .plugin-card p { margin-block: 5px; }
+  .site-header nav { gap: 8px 14px; }
 }

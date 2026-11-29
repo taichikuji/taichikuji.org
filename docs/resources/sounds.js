@@ -1,29 +1,57 @@
-const soundBaseUrl = new URL("db/", document.currentScript.src);
-const linkClickSound = new Audio(new URL("click.mp3", soundBaseUrl));
-const scrollSound = new Audio(new URL("scroll.mp3", soundBaseUrl));
+// A small optional nod to the original site. Never play audio without opt-in.
+const toggle = document.querySelector(".sound-toggle");
+const storageKey = "taichikuji-sound";
+let enabled = false;
+let clickSound;
+let scrollSound;
+let scrollTimer;
+const base = new URL("db/", document.currentScript.src);
 
-linkClickSound.preload = "auto";
-scrollSound.preload = "auto";
+try {
+  enabled = localStorage.getItem(storageKey) === "on";
+} catch {
+  // Audio still works for this page when storage is unavailable.
+}
 
-const play = (sound) => {
+function syncToggle() {
+  toggle.setAttribute("aria-pressed", String(enabled));
+  toggle.textContent = enabled ? "Sound: on" : "Sound: off";
+}
+
+function play(name) {
+  if (!enabled) return;
+  const sound = name === "click"
+    ? (clickSound ??= new Audio(new URL("click.mp3", base)))
+    : (scrollSound ??= new Audio(new URL("scroll.mp3", base)));
   sound.currentTime = 0;
   sound.play().catch(() => {});
-};
+}
 
-let scrollTimer;
-window.addEventListener("scroll", () => {
-  window.clearTimeout(scrollTimer);
-  scrollTimer = window.setTimeout(() => play(scrollSound), 66);
-}, { passive: true });
+if (toggle) {
+  toggle.hidden = false;
+  syncToggle();
+  toggle.addEventListener("click", () => {
+    enabled = !enabled;
+    syncToggle();
+    try {
+      localStorage.setItem(storageKey, enabled ? "on" : "off");
+    } catch {
+      // The preference remains valid for the current page.
+    }
+    if (enabled) play("click");
+    else {
+      clearTimeout(scrollTimer);
+      clickSound?.pause();
+      scrollSound?.pause();
+    }
+  });
 
-document.addEventListener("click", (event) => {
-  play(linkClickSound);
-  const link = event.target instanceof Element ? event.target.closest("a") : null;
-  const href = link?.getAttribute("href");
-  if (!href?.startsWith("#")) return;
-
-  const target = document.querySelector(href);
-  if (!target) return;
-  event.preventDefault();
-  target.scrollIntoView({ behavior: "smooth" });
-});
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) play("click");
+  });
+  window.addEventListener("scroll", () => {
+    if (!enabled) return;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => play("scroll"), 66);
+  }, { passive: true });
+}

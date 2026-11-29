@@ -96,11 +96,10 @@ function page(title: string, description: string, content: string, url: string, 
     type: post ? "article" : "website",
     content,
     articleMeta: post ? `<meta property="article:published_time" content="${post.date}T00:00:00Z">\n  ${post.tags.map((tag) => `<meta property="article:tag" content="${escapeHtml(tag)}">`).join("\n  ")}` : "",
-    menu: `${post ? '<li><a href="index.html">Blog</a></li>' : ""}<li><a href="../index.html">Home</a></li>`,
     footer: post ? '<footer><a href="index.html">Back to blog</a> | <a href="../index.html">Home</a></footer>' : "",
   };
   return pageTemplate.replace(
-    /{{(title|description|url|type|content|articleMeta|menu|footer)}}/g,
+    /{{(title|description|url|type|content|articleMeta|footer)}}/g,
     (_, key: keyof typeof values) => values[key],
   );
 }
@@ -120,7 +119,7 @@ function blogIndex(posts: Post[]): string {
   const items = posts.map((post) =>
     `<li><a href="${post.slug}.html">${escapeHtml(post.title)}</a> - ${post.date}<br>${escapeHtml(post.summary)}</li>`
   ).join("\n") || "<li>No posts yet.</li>";
-  return page("Blog", "Notes and articles by Iván (Taichums).", `<h1>Blog</h1><p>${description}</p><ul>${items}</ul>`, "https://taichikuji.org/blog/");
+  return page("Blog", "Notes and articles by Iván Pérez Fernández.", `<h1>Blog</h1><p>${description}</p><ul>${items}</ul>`, "https://taichikuji.org/blog/");
 }
 
 await mkdir(postsDir, { recursive: true });
@@ -138,5 +137,16 @@ await mkdir(stagingDir, { recursive: true });
 await Promise.all(pages.map(([file, html]) => Bun.write(join(stagingDir, file), html)));
 await rm(outputDir, { recursive: true, force: true });
 await rename(stagingDir, outputDir);
+
+const sitemapUrls = [
+  "https://taichikuji.org/",
+  "https://taichikuji.org/blog/",
+  ...published.map((post) => `https://taichikuji.org/blog/${post.slug}.html`),
+];
+await Bun.write("docs/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map((url) => `  <url><loc>${escapeHtml(url)}</loc></url>`).join("\n")}
+</urlset>
+`);
 
 console.log(`Built ${published.length} published post${published.length === 1 ? "" : "s"} from ${posts.length} source file${posts.length === 1 ? "" : "s"}.`);
