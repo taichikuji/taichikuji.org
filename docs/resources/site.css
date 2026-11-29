@@ -56,32 +56,21 @@ body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-col
 .site-section h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 .site-section h3 { font-size: 1.4rem; }
 .site-section h4 { font-size: 1.05rem; }
-.featured-project { border: 1px solid var(--site-line); border-radius: 6px; background: var(--block-background-color); padding: clamp(16px, 3vw, 28px); }
-.project-card { padding-block: 18px; border-top: 1px solid var(--site-line); }
-.extension-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 30px; }
-.extension-project { min-width: 0; }
-.extension-project h3 a { color: var(--font-color); text-decoration: none; }
-.extension-project p { margin-block: 10px 14px; color: var(--secondary-color); }
-.extension-preview { display: block; border: 1px solid var(--site-line); border-radius: 6px; overflow: hidden; background: var(--block-background-color); }
-.extension-preview img { width: 100%; height: auto; }
+.project-grid, .plugin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+.project-item { display: flex; flex-direction: column; min-width: 0; }
+.project-item h3 a, .project-item h4 a, .experience-company h3 a { color: var(--font-color); text-decoration: none; }
+.project-item p { flex: 1; margin-block: 10px 14px; color: var(--secondary-color); }
+.project-preview { display: block; border: 1px solid var(--site-line); border-radius: 6px; overflow: hidden; background: var(--block-background-color); }
+.project-preview img { width: 100%; height: auto; aspect-ratio: 3248/2122; object-fit: contain; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: .88rem; font-weight: 600; }
+.plugin-projects { margin-block: 32px 24px; padding-top: 24px; border-top: 1px solid var(--site-line); }
+.plugin-projects > p:first-of-type { margin-top: 10px; color: var(--secondary-color); }
+.plugin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 20px; }
+.plugin-grid .project-preview img { aspect-ratio: 5/3; background: #fff; }
+.plugin-grid .project-item p { font-size: .88rem; }
+.site-shell .more-projects { font-size: .85rem; color: var(--secondary-color); line-height: 1.8; }
 .hero .location { color: var(--secondary-color); font-size: .9rem; }
 .hero-role a { color: inherit; text-decoration: underline; }
-.project-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
-.project-intro > div { flex: 1 1 430px; }
-.project-intro h3, .project-card h3 { margin-top: 8px; }
-.project-intro p:not(.eyebrow), .project-card p:not(.eyebrow) { margin-top: 8px; color: var(--secondary-color); }
-.plugin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-block: 24px; }
-.plugin-card { min-width: 0; }
-.plugin-card .preview { display: block; border: 1px solid var(--site-line); border-radius: 4px; overflow: hidden; background: #fff; }
-.plugin-card img { width: 100%; height: auto; aspect-ratio: 5/3; object-fit: contain; }
-.plugin-card h4 { margin-top: 12px; }
-.plugin-card h4 a, .project-card h3 a, .experience-company h3 a { color: var(--font-color); text-decoration: none; }
-.plugin-card p { margin-block: 5px 8px; font-size: .88rem; color: var(--secondary-color); }
-.site-shell .small-link { font-size: .84rem; font-weight: 600; }
-.site-shell .more-projects { font-size: .85rem; color: var(--secondary-color); line-height: 1.8; }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
-.project-card .small-link { display: inline-block; margin-top: 12px; }
 .experience { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2.35fr); gap: 12px 30px; border-top: 1px solid var(--site-line); padding-block: 22px; }
 .experience-company .eyebrow { margin-top: 7px; }
 .experience-details h4 { font-size: 1.12rem; }
@@ -106,15 +95,9 @@ body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-col
 .blog-content table { display: block; overflow-x: auto; max-width: 100%; }
 @media (max-width: 720px) {
   .name-break { display: initial; }
-  .plugin-grid, .project-grid, .extension-grid { grid-template-columns: 1fr; }
-  .plugin-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 14px; align-content: start; }
-  .plugin-card .preview { grid-row: span 3; align-self: start; }
-  .plugin-card h4, .plugin-card p { margin: 0; }
+  .plugin-grid, .project-grid { grid-template-columns: 1fr; }
   .experience { grid-template-columns: 1fr; }
 }
 @media (max-width: 380px) {
-  .plugin-card { display: block; }
-  .plugin-card h4 { margin-top: 10px; }
-  .plugin-card p { margin-block: 5px; }
   .site-header nav { gap: 8px 14px; }
 }
