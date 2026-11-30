@@ -1,7 +1,7 @@
 ---
 title: Get a DDNS up and running with DuckDNS - Step by Step
 slug: get-a-ddns-up-and-running-with-duckdns
-date: 2026-08-12
+date: 2020-04-28
 summary: A step-by-step guide to using DuckDNS and cron to keep a dynamic public IP mapped to a hostname.
 tags:
   - ddns
