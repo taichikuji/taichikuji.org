@@ -1,7 +1,7 @@
 ---
 title: Setting Up SimpleMenu on the Powkiddy V90 with MiyooCFW
 slug: setting-up-simplemenu-on-powkiddy-v90
-date: 2025-06-17
+date: 2023-05-01
 summary: A practical setup guide for running SimpleMenu on a Powkiddy V90 with MiyooCFW.
 tags:
   - simplemenu

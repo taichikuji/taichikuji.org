@@ -1,7 +1,7 @@
 ---
 title: How to Squash Commits in Git After Push
 slug: squash-commits-after-push
-date: 2026-08-03
+date: 2026-02-15
 summary: How to combine commits after they have already been pushed to a remote repository.
 tags:
   - git
