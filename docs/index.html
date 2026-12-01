@@ -54,10 +54,10 @@
         <a href="/linkedin">Contact</a>
       </nav>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="name">
         <p class="location">Barcelona, Spain</p>
-        <h1 id="name">Iván Pérez<br class="name-break"> Fernández<span class="accent">.</span></h1>
+        <h1 id="name">Iván Pérez Fernández<span class="accent">.</span></h1>
         <p class="hero-role">Senior Site Reliability Engineer at <a href="https://www.nutanix.com/">Nutanix</a></p>
         <p class="hero-description">I work with Kubernetes, Linux and cloud infrastructure. Outside of work, I build and maintain open-source software as Taichikuji.</p>
         <div class="hero-links">
@@ -66,37 +66,35 @@
         </div>
       </section>
       <section class="focus-strip" aria-labelledby="stack">
-        <h2 id="stack" class="eyebrow">What I work with</h2>
-        <ul class="tech-list" aria-label="Core technologies"><li>Kubernetes</li><li>Linux</li><li>Python</li><li>Google Cloud</li><li>Networking</li><li>Automation</li></ul>
+        <h2 id="stack" class="eyebrow">Core technologies</h2>
+        <ul class="tech-list" role="list"><li>Kubernetes</li><li>Linux</li><li>Python</li><li>Google Cloud</li><li>Networking</li><li>Automation</li></ul>
       </section>
       <section class="site-section" aria-labelledby="projects">
-        <div class="section-heading">
-          <h2 id="projects">Projects</h2>
-        </div>
+        <h2 id="projects">Projects</h2>
         <div class="project-grid">
           <article class="project-item">
-            <h3><a href="https://github.com/taichikuji/Stasher">Stasher</a></h3>
+            <h3>Stasher</h3>
             <p>Save tabs and tab groups, close them, and pick up where you left off. Includes local storage, search, split views and JSON backups.</p>
-            <a class="project-preview" href="https://github.com/taichikuji/Stasher"><img src="https://raw.githubusercontent.com/taichikuji/Stasher/main/assets/stasher-preview.webp" alt="Stasher manager showing saved tabs and tab groups" width="3248" height="2122" loading="lazy" decoding="async"></a>
-            <div class="project-links"><a href="https://chromewebstore.google.com/detail/stasher/feepkkcjmhhlmbghklpakdijphnlfjok">Chrome Web Store</a><a href="https://github.com/taichikuji/Stasher">Source code</a></div>
+            <div class="project-preview"><img src="https://raw.githubusercontent.com/taichikuji/Stasher/main/assets/stasher-preview.webp" alt="Stasher manager showing saved tabs and tab groups" width="3248" height="2122" loading="lazy" decoding="async"></div>
+            <div class="project-links"><a href="https://chromewebstore.google.com/detail/stasher/feepkkcjmhhlmbghklpakdijphnlfjok" aria-label="Chrome Web Store for Stasher">Chrome Web Store</a><a href="https://github.com/taichikuji/Stasher" aria-label="Source code for Stasher">Source code</a></div>
           </article>
           <article class="project-item">
-            <h3><a href="https://github.com/taichikuji/Linker">Linker</a></h3>
+            <h3>Linker</h3>
             <p>Personal <code>go/</code> shortcuts for the websites you use most. Supports dynamic URLs, a searchable manager and Chrome Sync, without needing a separate account or server.</p>
-            <a class="project-preview" href="https://github.com/taichikuji/Linker"><img src="https://raw.githubusercontent.com/taichikuji/Linker/main/assets/linker-preview.webp" alt="Linker manager showing saved go shortcuts and their destinations" width="3248" height="2122" loading="lazy" decoding="async"></a>
-            <div class="project-links"><a href="https://chromewebstore.google.com/detail/linker/nacggecaljkbjoghmiidmkpgpkfpmhgm">Chrome Web Store</a><a href="https://github.com/taichikuji/Linker">Source code</a></div>
+            <div class="project-preview"><img src="https://raw.githubusercontent.com/taichikuji/Linker/main/assets/linker-preview.webp" alt="Linker manager showing saved go shortcuts and their destinations" width="3248" height="2122" loading="lazy" decoding="async"></div>
+            <div class="project-links"><a href="https://chromewebstore.google.com/detail/linker/nacggecaljkbjoghmiidmkpgpkfpmhgm" aria-label="Chrome Web Store for Linker">Chrome Web Store</a><a href="https://github.com/taichikuji/Linker" aria-label="Source code for Linker">Source code</a></div>
           </article>
           <article class="project-item">
-            <h3><a href="https://github.com/taichikuji/Sakamoto">Sakamoto</a></h3>
+            <h3>Sakamoto</h3>
             <p>A self-hosted Python Discord bot with music, radio, temporary voice channels and moderation. I run it in Docker and work on keeping playback reliable without wasting memory or CPU.</p>
-            <a class="project-preview" href="https://github.com/taichikuji/Sakamoto"><img src="https://raw.githubusercontent.com/taichikuji/Sakamoto/main/media/preview.webp" alt="Sakamoto Discord bot showing commands, anime results and music playback controls" width="2048" height="1166" loading="lazy" decoding="async"></a>
-            <div class="project-links"><a href="https://github.com/taichikuji/Sakamoto/wiki">Documentation</a><a href="https://github.com/taichikuji/Sakamoto">Source code</a></div>
+            <div class="project-preview"><img src="https://raw.githubusercontent.com/taichikuji/Sakamoto/main/media/preview.webp" alt="Sakamoto Discord bot showing commands, anime results and music playback controls" width="2048" height="1166" loading="lazy" decoding="async"></div>
+            <div class="project-links"><a href="https://github.com/taichikuji/Sakamoto/wiki" aria-label="Documentation for Sakamoto">Documentation</a><a href="https://github.com/taichikuji/Sakamoto" aria-label="Source code for Sakamoto">Source code</a></div>
           </article>
           <article class="project-item">
-            <h3><a href="https://github.com/taichikuji/discordid">DiscordID</a></h3>
+            <h3>DiscordID</h3>
             <p>A website for sharing your Discord profile. I started it to learn how Netlify Functions work and ended up with a serverless profile-sharing tool.</p>
-            <a class="project-preview" href="https://github.com/taichikuji/discordid"><img src="https://raw.githubusercontent.com/taichikuji/discordid/master/media/preview.webp" alt="Example of a DiscordID profile page" width="3248" height="2122" loading="lazy" decoding="async"></a>
-            <div class="project-links"><a href="https://github.com/taichikuji/discordid/wiki">Documentation</a><a href="https://github.com/taichikuji/discordid">Source code</a></div>
+            <div class="project-preview"><img src="https://raw.githubusercontent.com/taichikuji/discordid/master/media/preview.webp" alt="Example of a DiscordID profile page" width="3248" height="2122" loading="lazy" decoding="async"></div>
+            <div class="project-links"><a href="https://github.com/taichikuji/discordid/wiki" aria-label="Documentation for DiscordID">Documentation</a><a href="https://github.com/taichikuji/discordid" aria-label="Source code for DiscordID">Source code</a></div>
           </article>
         </div>
         <section class="plugin-projects" aria-labelledby="trmnl-projects">
@@ -104,31 +102,29 @@
           <p>I build plugins for TRMNL, an e-ink display I use every day. They cover everything from weather and market prices to virtual pets and security advisories.</p>
           <div class="plugin-grid">
             <article class="project-item">
-              <h4><a href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin">STONKS</a></h4>
+              <h4>STONKS</h4>
               <p>Market prices and charts for stocks, ETFs and crypto.</p>
-              <a class="project-preview" href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-yahoo-finances-plugin/main/TRMNL/media/preview_full.webp" alt="STONKS sample price chart on an e-ink display" width="800" height="480" loading="lazy" decoding="async"></a>
-              <div class="project-links"><a href="https://trmnl.com/recipes/522884">View recipe</a><a href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin">Source code</a></div>
+              <div class="project-preview"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-yahoo-finances-plugin/main/TRMNL/media/preview_full.webp" alt="STONKS sample price chart on an e-ink display" width="800" height="480" loading="lazy" decoding="async"></div>
+              <div class="project-links"><a href="https://trmnl.com/recipes/522884" aria-label="View recipe for STONKS">View recipe</a><a href="https://github.com/taichikuji/trmnl-yahoo-finances-plugin" aria-label="Source code for STONKS">Source code</a></div>
             </article>
             <article class="project-item">
-              <h4><a href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin">Atmosphere</a></h4>
+              <h4>Atmosphere</h4>
               <p>Current conditions, forecasts and weather alerts.</p>
-              <a class="project-preview" href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-xiaomi-weather-plugin/main/TRMNL/media/preview_full.webp" alt="Atmosphere weather dashboard with hourly and daily forecasts" width="800" height="480" loading="lazy" decoding="async"></a>
-              <div class="project-links"><a href="https://trmnl.com/recipes/495797">View recipe</a><a href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin">Source code</a></div>
+              <div class="project-preview"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-xiaomi-weather-plugin/main/TRMNL/media/preview_full.webp" alt="Atmosphere weather dashboard with hourly and daily forecasts" width="800" height="480" loading="lazy" decoding="async"></div>
+              <div class="project-links"><a href="https://trmnl.com/recipes/495797" aria-label="View recipe for Atmosphere">View recipe</a><a href="https://github.com/taichikuji/trmnl-xiaomi-weather-plugin" aria-label="Source code for Atmosphere">Source code</a></div>
             </article>
             <article class="project-item">
-              <h4><a href="https://github.com/taichikuji/trmnl-nutanix-security-plugin">Nutanix Security</a></h4>
+              <h4>Nutanix Security</h4>
               <p>Public security advisories and released vulnerability fixes.</p>
-              <a class="project-preview" href="https://github.com/taichikuji/trmnl-nutanix-security-plugin"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-nutanix-security-plugin/main/TRMNL/media/preview_full.webp" alt="Nutanix security advisories and vulnerability identifiers on TRMNL" width="800" height="480" loading="lazy" decoding="async"></a>
-              <div class="project-links"><a href="https://trmnl.com/recipes/nutanix-security-547089">View recipe</a><a href="https://github.com/taichikuji/trmnl-nutanix-security-plugin">Source code</a></div>
+              <div class="project-preview"><img src="https://raw.githubusercontent.com/taichikuji/trmnl-nutanix-security-plugin/main/TRMNL/media/preview_full.webp" alt="Nutanix security advisories and vulnerability identifiers on TRMNL" width="780" height="460" loading="lazy" decoding="async"></div>
+              <div class="project-links"><a href="https://trmnl.com/recipes/nutanix-security-547089" aria-label="View recipe for Nutanix Security">View recipe</a><a href="https://github.com/taichikuji/trmnl-nutanix-security-plugin" aria-label="Source code for Nutanix Security">Source code</a></div>
             </article>
           </div>
-          <p><a class="plain-link" href="https://trmnl.com/recipes?user_id=28055">Browse and install my TRMNL plugins</a>.</p>
+          <p><a class="plain-link" href="https://trmnl.com/recipes?user_id=28055">Browse all my TRMNL plugins</a></p>
         </section>
       </section>
       <section class="site-section" aria-labelledby="job-experience">
-        <div class="section-heading">
-          <h2 id="job-experience">Experience</h2>
-        </div>
+        <h2 id="job-experience">Experience</h2>
         <div class="experience-list">
           <article class="experience">
             <div class="experience-company"><h3><a href="https://www.nutanix.com/">Nutanix</a></h3><p class="eyebrow">May 2024 — Present</p></div>
@@ -144,7 +140,7 @@
             <div class="experience-details">
               <h4>Google Cloud Networking Engineer / SME</h4>
               <p class="role-context">Sellbytel / Webhelp / Concentrix, on behalf of Google</p>
-              <p>Promoted to Subject Matter Expert for Google Cloud networking. Supported GKE, Istio, VPC, VPN, Interconnect, DNS, load balancing, Cloud Armor and Cloud NAT; helped improve internal support processes.</p>
+              <p>Promoted to Subject Matter Expert for Google Cloud networking. Supported GKE, Istio, VPC, VPN, Interconnect, DNS, load balancing, Cloud Armor and Cloud NAT. Helped improve internal support processes.</p>
             </div>
           </article>
           <article class="experience">
@@ -162,8 +158,8 @@
       </section>
       <section class="site-section writing-section" aria-labelledby="thanks">
         <div>
-          <h2 id="thanks">Thanks for stopping by!</h2>
-          <p>If you've made it this far, thank you for taking the time to get to know me. Feel free to reach out if you'd like to chat.</p>
+          <h2 id="thanks">Thanks for stopping by</h2>
+          <p>Feel free to reach out if you'd like to chat.</p>
         </div>
       </section>
     </main>
@@ -173,7 +169,7 @@
         <a href="/github">GitHub</a>
         <a href="/linkedin">LinkedIn</a>
         <a href="/discord">Discord</a>
-        <button class="sound-toggle" type="button" aria-pressed="false" hidden>Sound: off</button>
+        <button class="sound-toggle" type="button" aria-pressed="false" hidden>Sound<span aria-hidden="true">: off</span></button>
       </div>
     </footer>
   </div>

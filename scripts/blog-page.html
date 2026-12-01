@@ -49,19 +49,18 @@
       <nav aria-label="Main navigation">
         <a href="/#projects">Projects</a>
         <a href="/#job-experience">Experience</a>
-        <a href="/blog/">Blog</a>
+        <a href="/blog/"{{blogCurrent}}>Blog</a>
         <a href="/linkedin">Contact</a>
       </nav>
     </header>
-    <main id="main" class="blog-content">{{content}}</main>
-    {{footer}}
+    <main id="main" class="blog-content" tabindex="-1">{{content}}</main>
     <footer class="site-footer">
       <div><a class="wordmark" href="/">taichikuji<span>.</span></a><p>Baked with Bun.</p></div>
       <div class="footer-links">
         <a href="/github">GitHub</a>
         <a href="/linkedin">LinkedIn</a>
         <a href="/discord">Discord</a>
-        <button class="sound-toggle" type="button" aria-pressed="false" hidden>Sound: off</button>
+        <button class="sound-toggle" type="button" aria-pressed="false" hidden>Sound<span aria-hidden="true">: off</span></button>
       </div>
     </footer>
   </div>
