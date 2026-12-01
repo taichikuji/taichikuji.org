@@ -69,6 +69,7 @@ body.terminal { margin: 0; font-family: var(--font-stack); color: var(--font-col
 .plugin-projects > p:first-of-type { margin-top: 8px; color: var(--secondary-color); }
 .plugin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 20px; }
 .plugin-grid .project-preview { aspect-ratio: 5 / 3; background: #fff; }
+.plugin-grid .project-preview img { object-fit: fill; }
 .plugin-grid .project-item p { font-size: .88rem; }
 .hero .location { color: var(--secondary-color); font-size: .9rem; }
 .hero-role a { color: inherit; text-decoration: underline; }
