@@ -15,7 +15,7 @@ try {
 
 function syncToggle() {
   toggle.setAttribute("aria-pressed", String(enabled));
-  toggle.textContent = enabled ? "Sound: on" : "Sound: off";
+  toggle.querySelector("span").textContent = enabled ? ": on" : ": off";
 }
 
 function play(name) {

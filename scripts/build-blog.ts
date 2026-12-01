@@ -28,6 +28,7 @@ const markdown = new MarkdownIt({
   },
 });
 const pageTemplate = await Bun.file("scripts/blog-page.html").text();
+const postDateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
 type Post = {
   title: string;
@@ -96,30 +97,40 @@ function page(title: string, description: string, content: string, url: string, 
     type: post ? "article" : "website",
     content,
     articleMeta: post ? `<meta property="article:published_time" content="${post.date}T00:00:00Z">\n  ${post.tags.map((tag) => `<meta property="article:tag" content="${escapeHtml(tag)}">`).join("\n  ")}` : "",
-    footer: post ? '<footer><a href="index.html">Back to blog</a> | <a href="../index.html">Home</a></footer>' : "",
+    blogCurrent: post ? "" : ' aria-current="page"',
   };
   return pageTemplate.replace(
-    /{{(title|description|url|type|content|articleMeta|footer)}}/g,
+    /{{(title|description|url|type|content|articleMeta|blogCurrent)}}/g,
     (_, key: keyof typeof values) => values[key],
   );
+}
+
+function postDate(date: string): string {
+  return `<time class="post-date" datetime="${date}">${postDateFormat.format(new Date(date))}</time>`;
 }
 
 function article(post: Post): string {
   const content = `<article><header>
       <h1>${escapeHtml(post.title)}</h1>
-      <p>${post.date}</p>
+      <p>${postDate(post.date)}</p>
       <p>${escapeHtml(post.summary)}</p>
-      <p>Tags: ${post.tags.map(escapeHtml).join(" / ")}</p>
-    </header>${markdown.render(post.body)}</article>`;
+      <p class="post-tags">Tags: ${post.tags.map(escapeHtml).join(", ")}</p>
+    </header>${markdown.render(post.body)}
+    <footer class="blog-back"><a href="/blog/">Back to the blog</a></footer></article>`;
   return page(post.title, post.summary, content, `https://taichikuji.org/blog/${post.slug}.html`, post);
 }
 
 function blogIndex(posts: Post[]): string {
-  const description = "Notes about infrastructure, automation, systems, and things I learn along the way.";
+  const description = "Guides and notes on Git, Linux, networking and the devices I tinker with.";
   const items = posts.map((post) =>
-    `<li><a href="${post.slug}.html">${escapeHtml(post.title)}</a> - ${post.date}<br>${escapeHtml(post.summary)}</li>`
-  ).join("\n") || "<li>No posts yet.</li>";
-  return page("Blog", "Notes and articles by Iván Pérez Fernández.", `<h1>Blog</h1><p>${description}</p><ul>${items}</ul>`, "https://taichikuji.org/blog/");
+    `<li>
+      <h2><a href="${post.slug}.html">${escapeHtml(post.title)}</a></h2>
+      ${postDate(post.date)}
+      <p class="post-summary">${escapeHtml(post.summary)}</p>
+    </li>`
+  ).join("\n");
+  const listing = items ? `<ul class="post-list" role="list">${items}</ul>` : "<p>No posts yet.</p>";
+  return page("Blog", description, `<h1>Blog</h1><p>${escapeHtml(description)}</p>${listing}`, "https://taichikuji.org/blog/");
 }
 
 await mkdir(postsDir, { recursive: true });

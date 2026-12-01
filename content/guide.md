@@ -55,4 +55,4 @@ Run the build from the repository root:
 bun run build
 ```
 
-The generated files appear under `docs/blog/`. The build replaces only that generated directory. The homepage remains hand-written.
+The build replaces the generated `docs/blog/` directory and updates `docs/sitemap.xml`. The homepage remains hand-written.
